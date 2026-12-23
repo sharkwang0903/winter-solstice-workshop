@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fcf4e4">
+  <title>冬至製圓所 V2.0.1</title>
+  <link rel="icon" href="./assets/mark.svg">
+  <link rel="stylesheet" href="./css/game.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+  <script defer src="./js/launch.js"></script>
+</head>
+<body>
+  <div id="game">
+    <header class="interface">
+      <div class="brand"><img src="./assets/mark.svg" alt=""><h1>冬至製圓所</h1></div>
+      <div class="stage"><span id="level"></span><b id="workshop"></b></div>
+      <div class="wallet stat"><i data-icon="coin"></i><div><small>目前資金</small><strong id="money">$0</strong></div></div>
+      <div class="stat minor"><i data-icon="chart"></i><div><small>累計營業額</small><b id="revenue">$0</b></div></div>
+      <div class="stat"><i data-icon="balls"></i><div><small>總售出</small><b id="sold">0</b></div></div>
+      <div class="stat"><i data-icon="timer"></i><div><small>近 60 秒售出</small><b id="recent">0</b></div></div>
+      <div class="time"><i data-icon="clock"></i><span id="time"></span></div>
+      <button id="settings" class="round" aria-label="設定" title="設定"><i data-icon="gear"></i></button>
+    </header>
+    <main>
+      <section id="world">
+        <div id="viewport"><canvas aria-label="3D 製圓工作台"></canvas></div>
+        <nav class="paper interface" id="desks" aria-label="選擇工作台"></nav>
+        <div id="labels" class="interface"></div>
+        <div id="status" class="interface">
+          <div class="pill"><i data-icon="balls"></i>生產盤 <b id="tray"></b></div>
+          <div class="pill"><i data-icon="pot"></i>鍋內 <b id="pot"></b><span class="divider"></span>已熟 <b id="ready"></b></div>
+        </div>
+        <button id="expand" class="interface jade"><i data-icon="up"></i>升級 <span id="afford"></span></button>
+        <div id="guide" class="interface"></div>
+        <div id="notice" role="status" class="interface" hidden></div>
+        <div id="trial" class="pill interface" hidden><span></span><button id="cancel">取消</button></div>
+        <div id="sync" class="pill" hidden>同步工坊進度中…</div>
+        <div class="paper" id="viewer">
+          <select id="kind" aria-label="欣賞模式"><option value="free">自由觀看</option><option value="fixed">固定全覽</option><option value="tour">自動巡覽</option></select>
+          <select id="look" aria-label="欣賞工作台"></select>
+          <button id="back"><i data-icon="eye"></i>返回操作</button>
+        </div>
+        <footer class="interface">
+          <div class="pill" id="hand"><span id="activeDesk"></span><i data-icon="sticks"></i><b></b></div>
+          <button class="pill" id="manage"><i data-icon="arm"></i>手臂配置<b></b></button>
+          <div class="tools paper">
+            <button id="line"><i data-icon="chart"></i><span>產線</span></button>
+            <button id="home" title="重置視角"><i data-icon="reset"></i><span>重置視角</span></button>
+            <button id="watch" title="純欣賞"><i data-icon="eye"></i><span>純欣賞</span></button>
+          </div>
+        </footer>
+        <section id="manager" class="paper interface" hidden>
+          <div class="heading"><h3>機械手臂管理</h3><button data-close="manager" aria-label="收合手臂管理"><i data-icon="close"></i></button></div>
+          <div id="inventory"></div>
+          <div id="armRows"></div>
+          <button id="distribute" class="jade">平均分配待用手臂</button>
+        </section>
+        <section id="diagnosis" class="paper interface" hidden>
+          <div class="heading"><h3>產線概況</h3><button data-close="diagnosis" aria-label="收合產線"><i data-icon="close"></i></button></div>
+          <div id="metrics"></div><button class="jade" id="goal">自動化驗收</button>
+        </section>
+      </section>
+      <aside class="paper interface">
+        <div class="heading"><h2><i data-icon="up"></i>設備升級</h2><button id="collapse" title="收合升級面板" aria-label="收合升級面板"><i data-icon="collapse"></i></button></div>
+        <div id="upgrades"></div>
+      </aside>
+    </main>
+  </div>
+  <dialog id="menu">
+    <div class="heading"><h2>設定</h2><button data-close="menu" aria-label="關閉"><i data-icon="close"></i></button></div>
+    <details id="how"><summary>遊戲玩法</summary>
+      <p>全覽可直接點各桌的盤或鍋操作，點桌名選桌。左上口味分頁可看特寫。製圓機自動供料。點生產盤夾起生湯圓，再點鍋子下鍋。點回生產盤可以退回。浮起後點鍋撈起，點右方販售盤出售。</p>
+      <p>每桌固定一種口味，筷子與庫存各自保留。七項設備全店共用。首兩支手臂預設下鍋、出餐，其後在「手臂配置」按 ＋ 安裝，按 − 撤回。搬運中的手臂需先復位。</p>
+      <p>拖曳旋轉，右鍵平移，滾輪或雙指縮放。純欣賞可巡覽，按 Esc 返回。切換分頁仍會經營。設定會暫停並取消驗收，關閉網頁後不累積收益。</p>
+      <p>V2.0 獨立存檔，請勿同時開多個遊戲分頁。</p>
+    </details>
+    <details id="target"><summary>遊戲目標 <span id="progress"></span></summary>
+      <p id="criteria"></p><p id="previous"></p><button id="start" class="jade"></button>
+    </details>
+    <div id="audio"></div>
+    <p id="saveStatus"></p>
+    <div class="actions"><button id="restart" class="danger">重新開始遊戲</button><button class="jade" data-close="menu">返回遊戲</button></div>
+  </dialog>
+  <dialog id="confirm">
+    <h2>重新開始遊戲？</h2><p>將清除 V2.0 的進度與通關紀錄，保留音量設定。清除後無法復原。</p>
+    <div class="actions"><button data-close="confirm" class="jade">取消</button><button id="erase" class="danger">確定清除進度</button></div>
+  </dialog>
+  <dialog id="result">
+    <h2></h2><div id="score"></div>
+    <div class="actions"><button id="retry">再次驗收</button><button data-close="result" class="jade">繼續經營</button></div>
+  </dialog>
+  <dialog id="legacy"><h2>歡迎來到五桌工坊</h2><p>偵測到 V1.0 存檔。新版採用獨立工作台與手臂配置，會從新局開始，保留原版進度。</p><button class="jade" data-close="legacy">開始經營</button></dialog>
+  <dialog id="error"><h2>無法讀取存檔</h2><p></p><div class="actions"><button id="replace" class="danger">重新開始</button><button data-close="error" class="jade">暫時遊玩</button></div></dialog>
+</body>
+</html>

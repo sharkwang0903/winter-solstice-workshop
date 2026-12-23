@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<defs>
+  <pattern id="waves" patternUnits="userSpaceOnUse" width="72" height="36">
+    <g fill="#eed5b9" stroke="#fff4de" stroke-width="2">
+      <g id="wave"><circle cx="36" cy="36" r="35"/><circle cx="36" cy="36" r="26"/><circle cx="36" cy="36" r="17"/><circle cx="36" cy="36" r="8"/></g>
+      <use href="#wave" x="-36" y="18"/><use href="#wave" x="36" y="18"/>
+      <use href="#wave" x="-36" y="-18"/><use href="#wave" x="36" y="-18"/><use href="#wave" y="-36"/>
+    </g>
+  </pattern>
+  <g id="flower" fill="#da8673"><ellipse cy="-12" rx="9" ry="12"/><ellipse cy="-12" rx="9" ry="12" transform="rotate(72)"/><ellipse cy="-12" rx="9" ry="12" transform="rotate(144)"/><ellipse cy="-12" rx="9" ry="12" transform="rotate(216)"/><ellipse cy="-12" rx="9" ry="12" transform="rotate(288)"/><circle r="6" fill="#fff1c5"/></g>
+</defs>
+<path fill="url(#waves)" opacity=".44" d="M0 620 Q50 560 136 658 Q222 690 237 746 Q368 703 420 800 Q500 762 594 900H0ZM1440 470 Q1370 486 1340 606 Q1170 637 1120 806 Q995 770 922 900H1440Z"/>
+<g fill="none" stroke="#fffbed" stroke-linecap="round" stroke-width="14" opacity=".8"><path d="M1050 95h243m-200-30h100m-9 60h185M-18 286h218m-95-26h147M80 312h45"/></g>
+<g opacity=".5"><path d="M-12 0Q35 158 206 165L170 158 226 116 158 154Q21 118 19 0M90 135 100 62 84 129" fill="#af7659"/>
+<use href="#flower" x="159" y="154"/><use href="#flower" x="95" y="85"/><use href="#flower" transform="translate(217 123) scale(.65)"/><use href="#flower" transform="translate(32 70) scale(.8)"/></g>
+<g fill="#fff" opacity=".86"><circle cx="183" cy="210" r="6"/><circle cx="258" cy="75" r="3"/><circle cx="665" cy="138" r="4"/><circle cx="1064" cy="186" r="5"/><circle cx="527" cy="70" r="6"/><circle cx="33" cy="468" r="5"/><circle cx="111" cy="562" r="3"/><circle cx="1324" cy="341" r="7"/><circle cx="1251" cy="253" r="4"/><circle cx="1350" cy="224" r="3"/><circle cx="248" cy="690" r="7"/><circle cx="1106" cy="793" r="4"/><circle cx="768" cy="840" r="4"/><circle cx="1141" cy="720" r="6"/></g>
+</svg>
